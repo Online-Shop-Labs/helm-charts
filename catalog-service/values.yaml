@@ -10,6 +10,16 @@ service:
   type: ClusterIP
   port: 80
 
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: Prefix
+
 resources:
   requests:
     cpu: 100m
