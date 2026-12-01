@@ -15,6 +15,8 @@ spec:
       labels:
         app: {{ .Chart.Name }}
     spec:
+      imagePullSecrets:
+        - name: cartnova-ecr-secret
       containers:
         - name: catalog-service
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
