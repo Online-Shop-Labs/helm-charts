@@ -1,0 +1,45 @@
+
+replicaCount: 1
+
+image:
+  repository: 687159378885.dkr.ecr.ap-south-2.amazonaws.com/cartnova/order-service
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: cartnova-ecr-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8081
+
+containerPort: 8081
+
+probes:
+  readiness:
+    path: /actuator/health
+    initialDelaySeconds: 30
+    periodSeconds: 10
+  liveness:
+    path: /actuator/health
+    initialDelaySeconds: 60
+    periodSeconds: 20
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 768Mi
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: ""
+      paths:
+        - path: /api/orders
+          pathType: Prefix
