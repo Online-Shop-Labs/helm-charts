@@ -17,7 +17,7 @@ ingress:
   hosts:
     - host: ""
       paths:
-        - path: /
+        - path: /api/v1/products
           pathType: Prefix
 
 resources:
