@@ -3,7 +3,7 @@ replicaCount: 1
 
 image:
   repository: 687159378885.dkr.ecr.ap-south-2.amazonaws.com/cartnova/catalog-service
-  tag: "16"
+  tag: "19"
   pullPolicy: IfNotPresent
 
 service:
