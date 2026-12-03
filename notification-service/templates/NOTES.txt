@@ -1,0 +1,20 @@
+
+CartNova Notification Service has been deployed.
+
+Service:
+  notification-service
+
+Namespace:
+  {{ .Release.Namespace }}
+
+Internal service URL:
+  http://notification-service.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Health endpoint:
+  /health
+
+Notification API:
+  /api/notifications
+
+Check deployment:
+  kubectl get deployment,service,pods -n {{ .Release.Namespace }} -l app.kubernetes.io/name=notification-service
