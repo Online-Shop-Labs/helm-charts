@@ -1,0 +1,42 @@
+
+replicaCount: 1
+
+image:
+  repository: 687159378885.dkr.ecr.ap-south-2.amazonaws.com/cartnova/notification-service
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: cartnova-ecr-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8083
+
+containerPort: 8083
+
+probes:
+  readiness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 10
+  liveness:
+    path: /health
+    initialDelaySeconds: 30
+    periodSeconds: 20
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+ingress:
+  enabled: true
+  className: traefik
+  path: /api/notifications
+  pathType: Prefix
+  annotations: {}
